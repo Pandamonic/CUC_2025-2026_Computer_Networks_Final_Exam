@@ -1,0 +1,739 @@
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{array,tabularx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{xeCJKfntef}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[colorlinks=true, linkcolor=black, urlcolor=black]{hyperref}
+
+\geometry{
+  left=2.2cm,
+  right=2.2cm,
+  top=1.8cm,
+  bottom=1.8cm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+% 仅试卷页显示页码；编译后请按实际试卷总页数修改此数值
+\newcommand{\ExamTotalPages}{8}
+\cfoot{\zihao{-5}第~\thepage~页~~共~\ExamTotalPages~页}
+
+\newcommand{\blank}[1][3cm]{\underline{\hspace{#1}}}
+\newcommand{\fillblank}[2]{\underline{\makebox[#1][c]{#2}}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+    {\heiti\zihao{3} 说明}
+\end{center}
+
+\vspace{1em}
+
+本份计算机网络期末试卷由 Fishplate 整理制作，主体内容来源于中国传媒大学 2025—2026 学年计算机网络A期末考试试题回忆版。
+
+由于原始回忆版存在部分客观题缺漏、个别简答与计算题条件记录不全或表述歧义，笔者依据谢希仁《计算机网络（第 8 版）》前六章内容，并借助 OpenAI 的 GPT 6.2 Astra 与 Google 的 Gemini Neon 4 协同完成了缺题补全、边界参数修正、逐题验算、参考答案整理及 \LaTeX{} 代码编写。
+
+为便于区分原卷内容与模拟加工部分，本卷凡标注「〔修〕」者，均表示对原回忆题补充了缺失条件或修正了表述歧义；凡标注「〔补〕」者，均表示新增的模拟题；全部单项选择题选项均为重新拟定。
+
+此外，对照2010-2011计网真题及国内高校计网本科期末高频考点，原回忆版在数据链路层 CRC 循环冗余检验、网络层 IPv4 数据报分片以及运输层 TCP 连接管理（序号与确认号推演）三个典型大题方向上存在空缺。为在不破坏原回忆卷 100 分结构的前提下弥补复习盲区，本卷在正卷之后单列了「四、高频盲区拓展加练〔补〕（选做，建议用时 30 分钟，共 30 分）」。
+
+三道附加题分别改编自王道《2027年计算机网络考研复习指导》第 3 章 \S 3.3.3 综合应用题 01（第 60 页）、第 4 章 \S 4.2.8 综合应用题 01（第 159 页）以及第 5 章 \S 5.3.7 综合应用题 02、03、06（第 253 页），供考前查漏补缺使用。
+
+限于笔者的时间与精力，难免存在疏漏，如发现问题，欢迎自行修改、校对与完善。
+
+本试卷开源在 Github：\url{https://github.com/Pandamonic/CUC_2025-2026_Computer_Networks_Final_Exam}，有需要的同学可以自取。
+
+\begin{center}
+    {\heiti 本资料仅供学习与复习参考。}
+
+    {\heiti 祝大家复习顺利，考试取得好成绩！}
+
+    \textbf{Per Aspera Ad Astra!}
+
+    \vspace{0.8em}
+
+    {\heiti btw 重要的事情说三遍：}
+
+    \vspace{0.5em}
+
+    {\heiti 本资料是免费的，如果你是花钱买到的，说明你被坑了！！}
+
+    {\heiti 本资料是免费的，如果你是花钱买到的，说明你被坑了！！}
+
+    {\heiti 本资料是免费的，如果你是花钱买到的，说明你被坑了！！}
+    
+\end{center}
+
+\begin{center}
+    Fishplate\\
+    2026年12月9日 于北京朝阳
+\end{center}
+
+\newpage
+\pagenumbering{arabic}
+
+% 正卷开始
+\begin{center}
+    {\heiti\zihao{4} 中国传媒大学}\\[0.7em]
+    {\heiti\zihao{3}\fillblank{1cm}{2025}—\fillblank{1cm}{2026} 学年第\fillblank{1.1cm}{1}学期期末考试试卷（回忆版）}
+\end{center}
+
+\vspace{0.6em}
+\begin{center}
+    \renewcommand{\arraystretch}{1.7}
+    \begin{tabular}{@{}l@{\hspace{1.5cm}}l@{}}
+        考试科目：\fillblank{3.8cm}{计算机网络} & 课程编号：\fillblank{3.8cm}{2111010021}\\
+        考试班级：\fillblank{3.8cm}{23信通各专业} & 考试方式：\fillblank{3.8cm}{闭卷}
+    \end{tabular}
+\end{center}
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.65}
+    \begin{tabular}{|C{2cm}|C{2cm}|C{2cm}|C{2cm}|C{3cm}|C{2.2cm}|}
+        \hline
+        题目 & 一 & 二 & 三 & 四（选做） & 总分 \\ \hline
+        得分 & & & & & \\ \hline
+    \end{tabular}
+\end{center}
+
+\begin{center}
+    正卷 100 分，建议用时 120 分钟\qquad 选做 30 分，建议用时 30 分钟
+\end{center}
+
+\vspace{0.6em}
+
+\noindent
+\begin{minipage}[c]{0.25\textwidth}
+    \centering
+    \renewcommand{\arraystretch}{1.45}
+    \begin{tabular}{|C{1.35cm}|C{1.60cm}|}
+        \hline
+        得分 & 评卷人 \\ \hline
+        & \\ \hline
+    \end{tabular}
+\end{minipage}%
+\begin{minipage}[c]{0.75\textwidth}
+    \centering
+    {\heiti\zihao{4} 一、填空题（10 分，每空 1 分）}
+\end{minipage}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=1.25em,topsep=1em]
+    \item UDP 首部有\blank[1.8cm]字节，TCP 首部的最小长度为\blank[1.8cm]字节。〔修〕
+    \item FTP 传输涉及两个 TCP 连接，分别是\blank[1.8cm]连接和\blank[1.8cm]连接。
+    \item IEEE 802.1Q 在以太网帧中插入的 VLAN 标签长度为\blank[1.8cm]字节。〔修〕
+    \item CSMA/CD 的争用期是最大单程传播时延 $\tau$ 的\blank[1.8cm]倍。〔修〕
+    \item 以太网中，主机通过\blank[1.8cm]协议获得同一链路上已知 IPv4 地址对应的 MAC 地址。〔补〕
+    \item 数据链路层常用\blank[2.5cm]检验检测传输中的比特差错。〔补〕
+    \item IPv4 首部的\blank[2.5cm]字段在每经过一个路由器时至少减 1。〔补〕
+    \item TCP 接收端收到一个按序到达、序号为 1000、携带 500 字节数据的报文段，期望的下一个字节序号为\blank[1.8cm]。〔补〕
+\end{enumerate}
+
+\newpage
+\noindent
+\begin{minipage}[c]{0.25\textwidth}
+    \centering
+    \renewcommand{\arraystretch}{1.45}
+    \begin{tabular}{|C{1.35cm}|C{1.60cm}|}
+        \hline
+        得分 & 评卷人 \\ \hline
+        & \\ \hline
+    \end{tabular}
+\end{minipage}%
+\begin{minipage}[c]{0.75\textwidth}
+    \centering
+    {\heiti\zihao{4} 二、单项选择题（10 分，每题 1 分）}
+\end{minipage}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=0.73em,parsep=0pt,topsep=0.6em]
+    \item Windows 中 ping 和 tracert 主要利用下列哪个协议？\blank[1cm]\par
+    \begin{tabular}{p{0.42\textwidth}p{0.42\textwidth}}
+        A. ARP & B. ICMP \\
+        C. DHCP & D. FTP
+    \end{tabular}
+
+    \item 下列协议中，通常不使用 TCP 进行通信传输的是\blank[1cm]。〔修〕\par
+    \begin{tabular}{p{0.42\textwidth}p{0.42\textwidth}}
+        A. FTP & B. SMTP \\
+        C. DHCP & D. POP3
+    \end{tabular}
+
+    \item 下列 IPv4 地址中，属于私有地址的是\blank[1cm]。\par
+    \begin{tabular}{p{0.42\textwidth}p{0.42\textwidth}}
+        A. \mbox{192.168.2.5} & B. \mbox{172.15.1.2} \\
+        C. \mbox{11.0.0.1} & D. \mbox{192.169.2.5}
+    \end{tabular}
+
+    \item 关于 OSI 与 TCP/IP 体系结构的比较，下列说法错误的是\blank[1cm]。\par
+    \begin{tabular}{p{0.42\textwidth}p{0.42\textwidth}}
+        A. OSI 有七层 & B. TCP/IP 通常划分为四层 \\
+        C. TCP/IP 单独设置表示层 & D. 两者均采用分层思想
+    \end{tabular}
+
+    \item 理想无噪声低通信道带宽 $4\,\mathrm{MHz}$，按奈奎斯特公式达到 $48\,\mathrm{Mbps}$，若采用 $M$ 进制 QAM 并按该公式计每个码元的比特数，$M$ 为\blank[1cm]。〔修〕\par
+    \begin{tabular}{p{0.42\textwidth}p{0.42\textwidth}}
+        A. 16 & B. 32 \\
+        C. 256 & D. 64
+    \end{tabular}
+
+    \item 分组交换网络中，路由器输出链路繁忙时，分组可能产生的时延主要是\blank[1cm]。〔补〕\par
+    \begin{tabular}{p{0.42\textwidth}p{0.42\textwidth}}
+        A. 传播时延 & B. 排队时延 \\
+        C. 发送时延 & D. 编码时延
+    \end{tabular}
+
+    \item 带宽 $3\,\mathrm{kHz}$、信噪比 $S/N=31$ 的信道，按香农公式，其理论容量为\blank[1cm]。〔补〕\par
+    \begin{tabular}{p{0.42\textwidth}p{0.42\textwidth}}
+        A. $15\,\mathrm{kbps}$ & B. $9\,\mathrm{kbps}$ \\
+        C. $3\,\mathrm{kbps}$ & D. $31\,\mathrm{kbps}$
+    \end{tabular}
+
+    \item IPv4 数据报分片时，片偏移字段的计量单位为\blank[1cm]。〔补〕\par
+    \begin{tabular}{p{0.42\textwidth}p{0.42\textwidth}}
+        A. 1 字节 & B. 4 字节 \\
+        C. 8 字节 & D. 16 字节
+    \end{tabular}
+
+    \item RIP 协议中，表示目的网络不可达的跳数为\blank[1cm]。〔补〕\par
+    \begin{tabular}{p{0.42\textwidth}p{0.42\textwidth}}
+        A. 8 & B. 15 \\
+        C. 32 & D. 16
+    \end{tabular}
+
+    \item DNS 的主要功能是\blank[1cm]。〔补〕\par
+    \begin{tabular}{p{0.42\textwidth}p{0.42\textwidth}}
+        A. 分配 MAC 地址 & B. 提供域名解析 \\
+        C. 传送电子邮件 & D. 保证 IP 数据报可靠交付
+    \end{tabular}
+\end{enumerate}
+
+\newpage
+\noindent
+\begin{minipage}[c]{0.25\textwidth}
+    \centering
+    \renewcommand{\arraystretch}{1.45}
+    \begin{tabular}{|C{1.35cm}|C{1.60cm}|}
+        \hline
+        得分 & 评卷人 \\ \hline
+        & \\ \hline
+    \end{tabular}
+\end{minipage}%
+\begin{minipage}[c]{0.75\textwidth}
+    \centering
+    {\heiti\zihao{4} 三、简答与计算题（80 分，建议分值）}
+\end{minipage}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=0.5em,parsep=0.35em]
+    \item {\heiti 网络时延（6 分）}
+
+    $500\,\mathrm{MB}$ 的数据通过 $1\,\mathrm{Gbps}$ 的链路发送，假设 $1\,\mathrm{MB}=10^6\,\mathrm{B}$，$1\,\mathrm{Gbps}=10^9\,\mathrm{bit/s}$。发送完所有数据需要多长时间？若端到端传播时延为 $30\,\mathrm{ms}$，忽略处理和排队时延，最后一比特到达接收端的总时间是多少？〔修〕
+
+    \vspace{4.5cm}
+
+    \item {\heiti 封装开销与有效传输速率（12 分）}
+
+    有 $10\,\mathrm{MB}$ 的应用数据需要通过 TCP 传输（$1\,\mathrm{MB}=10^6\,\mathrm{B}$）。以太网 MTU 为 $1500$ 字节，TCP 首部和 IPv4 首部均为 $20$ 字节，每个以太网帧的额外开销为 $26$ 字节（含题设规定的链路层开销）。除最后一段外均按 MSS 发送，无 IP 分片，不考虑 ACK、重传及其他开销。〔修〕
+
+    \begin{enumerate}[label=（\arabic*）,leftmargin=2.7em,itemsep=0.2em]
+        \item MSS 为多少字节？数据需分成多少个 TCP 报文段和以太网帧？
+        \item 实际传输的总字节数是多少？
+        \item 以额外开销占总传输字节数的比例定义协议开销比率。若链路速率为 $100\,\mathrm{Mbps}$，求协议开销比率与有效数据传输速率。
+    \end{enumerate}
+
+    \newpage
+    \item {\heiti 交换机自学习（8 分）}
+
+    主机 A、B、C 分别连接交换机的 1、2、3 号接口。初始 MAC 地址表仅有 C 的 MAC 地址及接口 3 的映射。A 发送帧 P 给 B，B 收到后发送帧 Q 给 A。说明交换机对两个帧的学习、查表和转发过程，并给出相应转发接口和最终 MAC 地址表。
+
+    \vspace{8.1cm}
+
+    \item {\heiti 网页访问过程（10 分）}
+
+    小明访问 \url{https://bkjw.cuc.edu.cn/} 本科教务网站。假设主机已配置 IP 地址、默认网关及 DNS 服务器地址，DNS 与 ARP 缓存为空，DNS 服务器和 Web 服务器都位于外网，网站采用基于 TCP 的 HTTPS，不考虑重定向。按顺序说明从输入 URL 到网页显示的主要过程，并标出相关协议。〔修〕
+
+    \vspace{9cm}
+
+    \newpage
+    \item {\heiti 电子邮件传输（10 分）}
+
+    电子邮件系统由发送方邮件客户端、发送方邮件服务器、接收方邮件服务器和接收方邮件客户端组成。按邮件流向完成以下内容：
+
+    \begin{enumerate}[label=（\arabic*）,leftmargin=2.7em,itemsep=0.45em]
+        \item 发送方邮件客户端向发送方邮件服务器投递邮件：\\[0.25em]
+        从\blank[1.8cm]端到\blank[1.8cm]端，使用\blank[1.8cm]协议。
+        \item 发送方邮件服务器向接收方邮件服务器转发邮件（按协议通信角色填写）：\\[0.25em]
+        从\blank[1.8cm]端到\blank[1.8cm]端，使用\blank[1.8cm]协议。
+        \item 接收方从邮件服务器读取邮件：\\[0.25em]
+        邮件数据从\blank[1.8cm]端到\blank[1.8cm]端，可使用\blank[1.8cm]或\blank[1.8cm]协议。〔修〕
+    \end{enumerate}
+
+    \vspace{0.5cm}
+
+    \item {\heiti CIDR、子网划分与路由聚合（16 分）}
+
+    现有地址块 \mbox{192.168.1.0/24}，需分配给 A、B、C、D 四个网络，主机数量分别为 50、25、25、15。按主机需求从大到小分配，需求相同时按字母顺序分配；每个子网取满足主机需求的最小地址块，从地址块的最低地址开始连续分配，采用常规 IPv4 子网。路由器与各子网相连的接口依次记为 A、B、C、D。〔修〕
+
+    \begin{enumerate}[label=（\arabic*）,leftmargin=2.7em,itemsep=0.25em]
+        \item 给出四个子网的网络地址、CIDR 前缀、点分十进制子网掩码、可用主机数量。
+    \end{enumerate}
+
+\begin{center}
+        \renewcommand{\arraystretch}{1.45}
+        \setlength{\tabcolsep}{3pt}
+        \setlength{\extrarowheight}{3pt}
+        \hspace*{-2em}%
+        \begin{tabular}{|C{1.7cm}|C{4.3cm}|C{4.3cm}|C{3.0cm}|}
+            \hline
+            子网 & 网络地址/前缀 & 子网掩码 & 可用主机数 \\ \hline
+            A &  &  &  \\ \hline
+            B &  &  &  \\ \hline
+            C &  &  &  \\ \hline
+            D &  &  &  \\ \hline
+        \end{tabular}
+    \end{center}
+
+    \begin{enumerate}[label=（\arabic*）,leftmargin=2.7em,start=2,itemsep=0.2em]
+        \item 目的地址为 \mbox{192.168.1.88} 的数据报应由哪个接口转发？说明匹配原则和计算依据。
+
+        \vspace{1.7cm}
+
+        \item 按上述分配结果，C、D 能否精确聚合为一个 CIDR 地址块？若可以，写出聚合地址和子网掩码；若不可以，说明理由。
+
+        \vspace{2cm}
+    \end{enumerate}
+
+    \newpage
+    \item {\heiti TCP 拥塞控制、流量控制与吞吐量（18 分）〔修〕}
+
+    采用教材中的简化 TCP Reno 模型，以 MSS 为窗口单位。\\
+    初始 $\mathrm{cwnd}=1\,\mathrm{MSS}$，\mbox{$\mathrm{ssthresh}=16\,\mathrm{MSS}$}。每轮正常 RTT 内，发送方按有效窗口发送新的数据，慢开始使 $\mathrm{cwnd}$ 翻倍，达到门限后转为拥塞避免，每轮 $\mathrm{cwnd}$ 增加 $1\,\mathrm{MSS}$。第 4 轮开始时收到 1 个重复 ACK，未达到快重传条件；第 5 轮正常；第 6 轮开始前收到 3 个重复 ACK，并完成快重传及快恢复后再开始第 6 轮正常发送。$\mathrm{ssthresh}$ 取事件发生时 $\mathrm{cwnd}$ 一半的整数下取整，忽略重传字节及具体 ACK 时序。
+
+    接收缓冲区容量为 $58\,\mathrm{MSS}$，初始为空；前 7 轮接收应用不取走数据，从第 8 轮起，应用按序读取数据，每轮读取量等于该轮新收到的数据量。
+
+    \begin{enumerate}[label=（\arabic*）,leftmargin=2.7em]
+        \item 写出第 1—7 轮开始及结束时的 $\mathrm{cwnd}$、$\mathrm{ssthresh}$、正常发送阶段所处的拥塞控制状态。
+    \end{enumerate}
+
+\begin{center}
+        \renewcommand{\arraystretch}{1.45}
+        \setlength{\tabcolsep}{3pt}
+        \small
+        \setlength{\extrarowheight}{4pt}
+        \hspace*{-2em}%
+        \begin{tabular}{|C{1.1cm}|C{2.35cm}|C{2.35cm}|C{2.15cm}|C{2.25cm}|C{2.65cm}|}
+            \hline
+            轮次 & 开始 $\mathrm{cwnd}$ & 结束 $\mathrm{cwnd}$ & $\mathrm{ssthresh}$ & 发送阶段 & 累计新数据 \\ \hline
+            $1$ &  &  &  &  &  \\ \hline
+            $2$ &  &  &  &  &  \\ \hline
+            $3$ &  &  &  &  &  \\ \hline
+            $4$ &  &  &  &  &  \\ \hline
+            $5$ &  &  &  &  &  \\ \hline
+            $6$ &  &  &  &  &  \\ \hline
+            $7$ &  &  &  &  &  \\ \hline
+        \end{tabular}
+    \end{center}
+
+    \begin{enumerate}[label=（\arabic*）,leftmargin=2.7em,start=2]
+        \item 前 6 轮共传输多少 MSS 的新数据？第 7 轮结束时 $\mathrm{cwnd}$ 和 $\mathrm{rwnd}$ 分别为多少？
+
+        \vspace{2.7cm}
+
+        \item 若此后无拥塞，$\mathrm{MSS}=x$ 字节，$\mathrm{RTT}=T$ 秒，瓶颈链路速率为 $y\,\mathrm{Mbps}$，忽略协议开销，求稳定的有效吞吐量上限。
+
+        \vspace{2.8cm}
+    \end{enumerate}
+\end{enumerate}
+\begin{center}
+    {\heiti 正卷结束}
+\end{center}
+
+\newpage
+\noindent
+\begin{minipage}[c]{0.25\textwidth}
+    \centering
+    \renewcommand{\arraystretch}{1.45}
+    \begin{tabular}{|C{1.35cm}|C{1.60cm}|}
+        \hline
+        得分 & 评卷人 \\ \hline
+        & \\ \hline
+    \end{tabular}
+\end{minipage}%
+\begin{minipage}[c]{0.75\textwidth}
+    \centering
+    {\heiti\zihao{4} 四、高频盲区拓展加练〔补〕\\[0.25em]（选做，建议用时 30 分钟，共 30 分）}
+\end{minipage}
+
+\begin{center}
+    每题 10 分，单独计分。
+\end{center}
+
+\begin{enumerate}[label={},leftmargin=0pt,itemsep=0.3em,parsep=0.25em,topsep=0pt]
+    \item {\heiti 【补 1 · 数据链路层】CRC 循环冗余检验（10 分）}
+
+    原始数据为 $\mathtt{11010110}$。生成多项式 $G(x)=x^4+x^3+1$，对应的二进制除数为 $\mathtt{11001}$。
+
+    \begin{enumerate}[label=（\arabic*）,leftmargin=2.7em,itemsep=0pt,topsep=0.2em]
+        \item 写出补零后的被除数，用模 2 除法求帧检验序列 FCS，列出计算过程。（4 分）
+
+        \vspace{3.2cm}
+
+        \item 写出发送方实际发送的完整比特串。（2 分）
+
+        \vspace{0.8cm}
+
+        \item 若接收方收到的比特串为 $\mathtt{110100101101}$，用模 2 除法求余数，并判断该帧能否通过 CRC 检验。（4 分）
+
+        \vspace{2.7cm}
+    \end{enumerate}
+
+    \item {\heiti 【补 2 · 网络层】IPv4 数据报分片（10 分）}
+
+    路由器收到一个未分片的 IPv4 数据报，总长度为 $4096\,\mathrm{B}$，标识为 2468，$\mathrm{DF}=0$。出链路的 MTU 为 $1500\,\mathrm{B}$。原数据报及各分片的首部均长 $20\,\mathrm{B}$，分片时每片尽可能大。
+
+    \begin{enumerate}[label=（\arabic*）,leftmargin=2.7em,itemsep=0pt,topsep=0.2em]
+        \item 计算每个非末片最多能携带多少字节的数据，并求分片数。（2 分）
+
+        \vspace{1.1cm}
+
+        \item 按原数据的先后顺序填写下表。片偏移一栏填写首部字段值。（6 分）
+    \end{enumerate}
+
+\begin{center}
+        \renewcommand{\arraystretch}{1.45}
+        \setlength{\tabcolsep}{3pt}
+        \small
+        \setlength{\extrarowheight}{4pt}
+        \begin{tabular}{|C{1.3cm}|C{2.45cm}|C{2.1cm}|C{1.9cm}|C{1.25cm}|C{1.25cm}|C{2.1cm}|}
+            \hline
+            分片 & 数据长度/$\mathrm{B}$ & 总长度/$\mathrm{B}$ & 标识 & DF & MF & 片偏移 \\ \hline
+            $1$ &  &  &  &  &  &  \\ \hline
+            $2$ &  &  &  &  &  &  \\ \hline
+            $3$ &  &  &  &  &  &  \\ \hline
+        \end{tabular}
+    \end{center}
+
+    \begin{enumerate}[label=（\arabic*）,leftmargin=2.7em,start=3,topsep=0.2em]
+        \item 为什么除最后一片外，每片的数据长度都必须是 $8\,\mathrm{B}$ 的整数倍？（2 分）
+
+        \vspace{1.3cm}
+    \end{enumerate}
+
+    \newpage
+    \item {\heiti 【补 3 · 运输层】TCP 连接建立、数据传输与释放（10 分）}
+
+    客户端 A 主动向服务器 B 建立 TCP 连接。A 的初始序号为 1000，B 的初始序号为 5000。三次握手均不携带数据。
+
+    连接建立后，A 连续发送 $D_{1}$、$D_{2}$ 两个数据段，分别携带 $300\,\mathrm{B}$ 和 $200\,\mathrm{B}$。$D_{2}$ 先到达 B，B 将其缓存。$D_{1}$ 随后到达。B 每收到一个数据段就立即发送一个累计确认。
+
+    A 收到对全部数据的确认后主动关闭连接。B 先单独确认 A 的 FIN，随后再发送自己的 FIN。B 始终不发送应用数据。除 $D_{1}$、$D_{2}$ 外，其余报文段均不携带数据，无丢包和重传。
+
+    按发送顺序填写下表。控制位填 0 或 1，确认号无效时填“—”。
+
+    \begin{enumerate}[label=（\arabic*）,leftmargin=2.7em,itemsep=0.1em]
+        \item 第 $1\sim3$ 行为三次握手。（3 分）
+        \item 第 $4\sim7$ 行为数据传输及累计确认。（4 分）
+        \item 第 $8\sim11$ 行为四次挥手。（3 分）
+    \end{enumerate}
+
+\begin{center}
+        \renewcommand{\arraystretch}{1.45}
+        \setlength{\tabcolsep}{3pt}
+        \small
+        \setlength{\extrarowheight}{4pt}
+        \begin{tabular}{|C{1.05cm}|C{1.65cm}|C{4.1cm}|C{1.05cm}|C{1.05cm}|C{1.05cm}|C{1.6cm}|C{1.6cm}|}
+            \hline
+            编号 & 方向 & 事件 & SYN & ACK & FIN & $\mathrm{seq}$ & $\mathrm{ack}$ \\ \hline
+            $1$ & $A \rightarrow B$ & 请求建立连接 &  &  &  &  &  \\ \hline
+            $2$ & $B \rightarrow A$ & 同意建立连接 &  &  &  &  &  \\ \hline
+            $3$ & $A \rightarrow B$ & 第三次握手 &  &  &  &  &  \\ \hline
+            $4$ & $A \rightarrow B$ & 发送 $D_{1}$ &  &  &  &  &  \\ \hline
+            $5$ & $A \rightarrow B$ & 发送 $D_{2}$ &  &  &  &  &  \\ \hline
+            $6$ & $B \rightarrow A$ & 收到 $D_{2}$ 后确认 &  &  &  &  &  \\ \hline
+            $7$ & $B \rightarrow A$ & 收到 $D_{1}$ 后确认 &  &  &  &  &  \\ \hline
+            $8$ & $A \rightarrow B$ & A 请求关闭 &  &  &  &  &  \\ \hline
+            $9$ & $B \rightarrow A$ & B 确认 A 的关闭请求 &  &  &  &  &  \\ \hline
+            $10$ & $B \rightarrow A$ & B 请求关闭 &  &  &  &  &  \\ \hline
+            $11$ & $A \rightarrow B$ & A 作最后确认 &  &  &  &  &  \\ \hline
+        \end{tabular}
+    \end{center}
+\end{enumerate}
+
+\newpage
+\pagestyle{empty}
+\begingroup
+\small
+\setlength{\parskip}{0.25em}
+
+\begin{center}
+    {\heiti\zihao{3} 参考答案与评分要点}
+
+    一至三为正卷，共 100 分。第四部分单独计分，共 30 分。
+\end{center}
+
+\section*{一、填空题}
+\begin{minipage}[t]{0.45\textwidth}
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=0pt,parsep=0pt,topsep=0pt]
+    \item $8$；$20$
+    \item 控制；数据
+    \item $4$
+    \item $2$
+\end{enumerate}
+\end{minipage}%
+\begin{minipage}[t]{0.55\textwidth}
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,start=5,itemsep=0pt,parsep=0pt,topsep=0pt]
+    \item ARP
+    \item CRC（循环冗余检验）
+    \item TTL
+    \item $1500$
+\end{enumerate}
+\end{minipage}
+
+第 3 题注意：802.1Q 标签为 $4$ 字节，其中 TCI 为 $2$ 字节，VLAN ID 为 $12\,\mathrm{bit}$。原回忆版的“VLAN 标识字段”措辞无法确定究竟指哪一项。
+
+\section*{二、单项选择题}
+\[
+\boxed{
+    \begin{gathered}
+        1.\ \mathrm{B}\qquad 2.\ \mathrm{C}\qquad 3.\ \mathrm{A}\qquad 4.\ \mathrm{C}\qquad 5.\ \mathrm{D}\\[0.3em]
+        6.\ \mathrm{B}\qquad 7.\ \mathrm{A}\qquad 8.\ \mathrm{C}\qquad 9.\ \mathrm{D}\qquad 10.\ \mathrm{B}
+    \end{gathered}
+}
+\]
+
+第 5 题：$48=2\times 4\times\log_2 M$，故 $M=2^6=64$。若原题采用带通信道符号速率等其他带宽定义，结论可能不同，故本卷显式指定奈奎斯特公式。
+
+第 7 题：$C=W\log_2(1+S/N)=3000\times\log_2 32=15\,000\,\mathrm{bit/s}$。
+
+\section*{三、简答与计算题}
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=0.65em,parsep=0.25em,topsep=0pt]
+    \item {\heiti 网络时延（6 分）}
+
+    发送时延 $=\dfrac{500\times10^6\times8}{10^9}=4\,\mathrm{s}$（3 分）。总时延 $=4+0.030=4.03\,\mathrm{s}$（3 分）。
+
+    \item {\heiti 封装开销与有效传输速率（12 分）}
+
+    $\mathrm{MSS}=1500-20-20=1460\,\mathrm{B}$。数据需分成 $\left\lceil 10\,000\,000/1460\right\rceil=6850$ 段；每段对应一个帧，共 $6850$ 帧（4 分）。
+
+    每段增加 $66\,\mathrm{B}$，共增加 $6850\times66=452\,100\,\mathrm{B}$；实际传输 $10\,452\,100\,\mathrm{B}$（4 分）。
+
+    开销比率 $=\dfrac{452\,100}{10\,452\,100}\approx4.33\%$；有效传输速率 $=100\times\dfrac{10\,000\,000}{10\,452\,100}\approx95.67\,\mathrm{Mbps}$（4 分）。
+
+    \item {\heiti 交换机自学习（8 分）}
+
+    帧 P 从接口 1 到达，交换机学习 $A\rightarrow 1$；查不到 B 的目的 MAC 地址，向接口 2、3 泛洪（4 分）。帧 Q 从接口 2 到达，学习 $B\rightarrow 2$；查得 $A\rightarrow 1$，仅从接口 1 转发（3 分）。最终表项为 $A\rightarrow 1$、$B\rightarrow 2$、$C\rightarrow 3$（1 分）。
+
+    \newpage
+    \item {\heiti 网页访问过程（10 分）}
+
+    \begin{enumerate}[label=（\arabic*）,leftmargin=2.7em,itemsep=0.3em,topsep=0.25em]
+        \item 浏览器解析 URL，提取主机名。DNS 服务器在外网，主机先用 ARP 查询默认网关的 MAC 地址，再向 DNS 服务器查询网站的 IP 地址。{\heiti DNS 查询默认使用 UDP，目的端口为 53。}（3 分）
+        \item {\heiti 本题的 HTTPS 基于 TCP，目的端口为 443。}主机经默认网关与 Web 服务器进行三次握手，建立 TCP 连接。（2 分）
+        \item 双方进行 TLS 握手。浏览器验证服务器证书，双方协商会话密钥。（2 分）
+        \item 浏览器通过加密连接发送 HTTP 请求，服务器返回 HTTP 响应。（2 分）
+        \item 浏览器解析 HTML，按需获取 CSS、JavaScript 和图片等资源，渲染网页。（1 分）
+    \end{enumerate}
+
+    {\heiti 备考提示}\quad 若题设说明主机尚未配置网络参数，且采用 DHCP 自动获取，则第一步需补写通过 DHCP 获取本机 IP 地址、子网掩码、默认网关和 DNS 服务器地址。
+
+    \vspace{0.5em}
+    \item {\heiti 电子邮件传输（10 分）}
+
+    \begin{enumerate}[label=（\arabic*）,leftmargin=2.7em,itemsep=0.15em,topsep=0.25em]
+        \item 客户端 $\rightarrow$ 服务器端，使用 SMTP。（3 分）
+        \item {\heiti SMTP 客户端 $\rightarrow$ SMTP 服务器端，使用 SMTP。（3 分）}
+        \item 服务器端 $\rightarrow$ 客户端，可使用 POP3 或 IMAP。（4 分）
+    \end{enumerate}
+
+    每空 1 分。按组件身份，第（2）问是邮件服务器 $\rightarrow$ 邮件服务器。邮件服务器必须能同时充当客户和服务器。转发时，发件服务器主动发起连接，收件服务器接受连接。
+
+    \vspace{0.5em}
+    \item {\heiti CIDR、子网划分与路由聚合（16 分）}
+
+    A 需要至少 52 个地址（含网络地址与广播地址），分配 /26；B、C、D 各需 /27，其中 /28 只有 14 个可用主机地址，无法满足 D 的 15 台主机。
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.45}
+    \setlength{\tabcolsep}{3pt}
+    \hspace*{-2em}%
+    \begin{tabular}{|C{1.2cm}|C{3.65cm}|C{3.5cm}|C{2.35cm}|C{2.9cm}|}
+        \hline
+        子网 & 网络地址/前缀 & 子网掩码 & 可用主机数 & 可用主机末段 \\ \hline
+        A & \mbox{192.168.1.0/26} & \mbox{255.255.255.192} & $62$ & 1--62 \\ \hline
+        B & \mbox{192.168.1.64/27} & \mbox{255.255.255.224} & $30$ & 65--94 \\ \hline
+        C & \mbox{192.168.1.96/27} & \mbox{255.255.255.224} & $30$ & 97--126 \\ \hline
+        D & \mbox{192.168.1.128/27} & \mbox{255.255.255.224} & $30$ & 129--158 \\ \hline
+    \end{tabular}
+\end{center}
+
+    \begin{enumerate}[label=（\arabic*）,leftmargin=2.7em,itemsep=0.35em,topsep=0pt]
+        \item 上述地址规划正确（8 分）。
+        \item \mbox{192.168.1.88} 与 /27 掩码按位与，得到 \mbox{192.168.1.64}，匹配 B 网络；采用最长前缀匹配，转发至接口 B（4 分）。
+        \item C 与 D 分别覆盖 .96--.127 和 .128--.159。虽连续，但不属于同一对齐的 /26，无法精确聚合为单条 CIDR 路由（4 分）。若题目允许重新规划，可将 C、D 分配为 .128/27、.160/27，聚合为 \mbox{192.168.1.128/26}，掩码 \mbox{255.255.255.192}。
+    \end{enumerate}
+
+    \newpage
+    \item {\heiti TCP 拥塞控制、流量控制与吞吐量（18 分）}
+
+    （1）第 4 轮的单个重复 ACK 不触发快重传。第 6 轮前收到 3 个重复 ACK，触发快重传。此时 $\mathrm{ssthresh}=\lfloor17/2\rfloor=8$，第 6 轮从 $\mathrm{cwnd}=8$ 开始。表中窗口及数据量均以 MSS 为单位。\mbox{（10 分）}
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.45}
+    \setlength{\tabcolsep}{3pt}
+    \hspace*{-2em}%
+    \begin{tabular}{|C{1.1cm}|C{2.35cm}|C{2.35cm}|C{2.15cm}|C{2.25cm}|C{2.65cm}|}
+        \hline
+        轮次 & 开始 $\mathrm{cwnd}$ & 结束 $\mathrm{cwnd}$ & $\mathrm{ssthresh}$ & 发送阶段 & 累计新数据 \\ \hline
+        $1$ & $1$ & $2$ & $16$ & 慢开始 & $1$ \\ \hline
+        $2$ & $2$ & $4$ & $16$ & 慢开始 & $3$ \\ \hline
+        $3$ & $4$ & $8$ & $16$ & 慢开始 & $7$ \\ \hline
+        $4$ & $8$ & $16$ & $16$ & 慢开始 & $15$ \\ \hline
+        $5$ & $16$ & $17$ & $16$ & 拥塞避免 & $31$ \\ \hline
+        $6$ & $8$ & $9$ & $8$ & 拥塞避免 & $39$ \\ \hline
+        $7$ & $9$ & $10$ & $8$ & 拥塞避免 & $48$ \\ \hline
+    \end{tabular}
+\end{center}
+
+    {\heiti 备考说明（1）}\quad 按谢希仁第 8 版简化流程，收到 3 个重复 ACK 后，令
+    \[
+        \mathrm{ssthresh}=\left\lfloor\frac{\mathrm{cwnd}}{2}\right\rfloor,\qquad
+        \mathrm{cwnd}=\mathrm{ssthresh},
+    \]
+    进入拥塞避免。可省略部分实现中 $\mathrm{cwnd}=\mathrm{ssthresh}+3$ 的过渡阶段。
+
+    （2）前六轮新数据 $=1+2+4+8+16+8=39\,\mathrm{MSS}$。第七轮结束时 $\mathrm{cwnd}=10\,\mathrm{MSS}$，已接收 $48\,\mathrm{MSS}$，$\mathrm{rwnd}=58-48=10\,\mathrm{MSS}$（4 分）。
+
+    （3）稳定时 $\mathrm{rwnd}=10\,\mathrm{MSS}$，窗口数据量 $W=10\times x\times8=80x\,\mathrm{bit}$。将 $W$ 换成 $\mathrm{Mbit}$ 后，流水线稳态上限为 $\min(y,W/\mathrm{RTT})$，即
+    \[
+        \min\left(y,\frac{80x}{10^6 T}\right)\,\mathrm{Mbps}.\qquad\text{（4 分）}
+    \]
+
+    {\heiti 备考说明（2）}\quad 部分院校旧题采用整窗停等公式
+    \[
+        \frac{W}{W/R+\mathrm{RTT}},
+    \]
+    即发完一窗再等一个 RTT。$W$ 用 $\mathrm{bit}$，$R$ 为链路速率（$\mathrm{bit/s}$）。按课堂约定选用。
+
+    原回忆题将“第七轮结束后 MSS 固定为 10”与接收缓冲区变化混写，且未记录初始 $\mathrm{ssthresh}$、缓冲区容量、RTT 和恢复时序。此处的 $16\,\mathrm{MSS}$、$58\,\mathrm{MSS}$ 及恢复规则均为补设条件；不能据此认定原题的具体参数或答案。
+\end{enumerate}
+
+\newpage
+\section*{四、高频盲区拓展加练〔补〕参考答案与评分要点}
+
+\begin{enumerate}[label={},leftmargin=0pt,itemsep=0.6em,parsep=0.25em,topsep=0pt]
+    \item {\heiti 【补 1 · 数据链路层】CRC 循环冗余检验（10 分）}
+
+    改编自王道《2027年计算机网络考研复习指导》第3章 \S 3.3.3 综合应用题 01（第60页）。
+
+    （1）$G(x)$ 的最高次数为 $4$，故 FCS 占 $4$ 位。在 $\mathtt{11010110}$ 末尾补 $4$ 个 $0$，得到被除数 $\mathtt{110101100000}$（1 分）。用 $\mathtt{11001}$ 作模 $2$ 除法，每次将除数的首位与当前最左侧的 $1$ 对齐，再逐位异或（2 分）。
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.45}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{|C{1.5cm}|C{3.9cm}|C{3.9cm}|C{3.9cm}|}
+        \hline
+        步骤 & 当前比特串 & 对齐后的除数 & 异或结果 \\ \hline
+        $1$ & $\mathtt{110101100000}$ & $\mathtt{110010000000}$ & $\mathtt{000111100000}$ \\ \hline
+        $2$ & $\mathtt{000111100000}$ & $\mathtt{000110010000}$ & $\mathtt{000001110000}$ \\ \hline
+        $3$ & $\mathtt{000001110000}$ & $\mathtt{000001100100}$ & $\mathtt{000000010100}$ \\ \hline
+        $4$ & $\mathtt{000000010100}$ & $\mathtt{000000011001}$ & $\mathtt{000000001101}$ \\ \hline
+    \end{tabular}
+\end{center}
+
+    余数取最后 $4$ 位，故 $\mathrm{FCS}=\mathtt{1101}$（1 分）。
+
+    （2）将 FCS 接在原始数据之后，得到 $\mathtt{110101101101}$（2 分）。该串除以 $\mathtt{11001}$，余数为 $\mathtt{0000}$。
+
+    （3）接收端直接用收到的 $12$ 位比特串除以 $\mathtt{11001}$，无须再次补零。
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.45}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{|C{1.5cm}|C{3.9cm}|C{3.9cm}|C{3.9cm}|}
+        \hline
+        步骤 & 当前比特串 & 对齐后的除数 & 异或结果 \\ \hline
+        $1$ & $\mathtt{110100101101}$ & $\mathtt{110010000000}$ & $\mathtt{000110101101}$ \\ \hline
+        $2$ & $\mathtt{000110101101}$ & $\mathtt{000110010000}$ & $\mathtt{000000111101}$ \\ \hline
+        $3$ & $\mathtt{000000111101}$ & $\mathtt{000000110010}$ & $\mathtt{000000001111}$ \\ \hline
+    \end{tabular}
+\end{center}
+
+    余数为 $\mathtt{1111}$（2 分）。余数非零，说明检测到传输差错，该帧不能通过 CRC 检验（2 分）。
+
+    \item {\heiti 【补 2 · 网络层】IPv4 数据报分片（10 分）}
+
+    改编自王道《2027年计算机网络考研复习指导》第4章 \S 4.2.8 综合应用题 01（第159页）。
+
+    （1）原数据长度为 $4096-20=4076\,\mathrm{B}$。非末片最多携带 $\lfloor(1500-20)/8\rfloor\times 8=1480\,\mathrm{B}$（1 分）。$4076=2\times1480+1116$，共需 3 片（1 分）。
+
+    （2）三片数据的起始位置依次为 $0$、$1480$、$2960\,\mathrm{B}$，各除以 $8$ 得片偏移字段值。每片总长度等于该片数据长度加 $20\,\mathrm{B}$。每行 2 分，共 6 分。
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.45}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{|C{1.2cm}|C{2.35cm}|C{2cm}|C{1.8cm}|C{1.25cm}|C{1.25cm}|C{1.95cm}|}
+        \hline
+        分片 & 数据长度/$\mathrm{B}$ & 总长度/$\mathrm{B}$ & 标识 & DF & MF & 片偏移 \\ \hline
+        $1$ & $1480$ & $1500$ & $2468$ & $0$ & $1$ & $0$ \\ \hline
+        $2$ & $1480$ & $1500$ & $2468$ & $0$ & $1$ & $185$ \\ \hline
+        $3$ & $1116$ & $1136$ & $2468$ & $0$ & $0$ & $370$ \\ \hline
+    \end{tabular}
+\end{center}
+
+    （3）片偏移以 $8\,\mathrm{B}$ 为单位，表示本片数据在原数据部分中的起始位置。非末片的数据长度必须是 $8\,\mathrm{B}$ 的整数倍，下一片的起始位置才能用整数表示。最后一片没有后续分片，无此限制。（2 分）
+
+    \newpage
+    \item {\heiti 【补 3 · 运输层】TCP 连接建立、数据传输与释放（10 分）}
+
+    改编自王道《2027年计算机网络考研复习指导》第5章 \S 5.3.7 综合应用题 02、03、06（第253页）。
+
+    表中 $\mathrm{seq}$ 是本段的起始序号，$\mathrm{ack}$ 是本端期望对方接下来发送的第一个字节的序号。第一次握手时 $\mathrm{ACK}=0$，确认号无效。
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.45}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{|C{1.05cm}|C{1.5cm}|C{3.95cm}|C{1cm}|C{1cm}|C{1cm}|C{1.55cm}|C{1.55cm}|}
+        \hline
+        编号 & 方向 & 事件 & SYN & ACK & FIN & $\mathrm{seq}$ & $\mathrm{ack}$ \\ \hline
+        $1$ & $A \rightarrow B$ & 请求建立连接 & $1$ & $0$ & $0$ & $1000$ & — \\ \hline
+        $2$ & $B \rightarrow A$ & 同意建立连接 & $1$ & $1$ & $0$ & $5000$ & $1001$ \\ \hline
+        $3$ & $A \rightarrow B$ & 第三次握手 & $0$ & $1$ & $0$ & $1001$ & $5001$ \\ \hline
+        $4$ & $A \rightarrow B$ & 发送 $D_{1}$ & $0$ & $1$ & $0$ & $1001$ & $5001$ \\ \hline
+        $5$ & $A \rightarrow B$ & 发送 $D_{2}$ & $0$ & $1$ & $0$ & $1301$ & $5001$ \\ \hline
+        $6$ & $B \rightarrow A$ & 收到 $D_{2}$ 后确认 & $0$ & $1$ & $0$ & $5001$ & $1001$ \\ \hline
+        $7$ & $B \rightarrow A$ & 收到 $D_{1}$ 后确认 & $0$ & $1$ & $0$ & $5001$ & $1501$ \\ \hline
+        $8$ & $A \rightarrow B$ & A 请求关闭 & $0$ & $1$ & $1$ & $1501$ & $5001$ \\ \hline
+        $9$ & $B \rightarrow A$ & B 确认 A 的关闭请求 & $0$ & $1$ & $0$ & $5001$ & $1502$ \\ \hline
+        $10$ & $B \rightarrow A$ & B 请求关闭 & $0$ & $1$ & $1$ & $5001$ & $1502$ \\ \hline
+        $11$ & $A \rightarrow B$ & A 作最后确认 & $0$ & $1$ & $0$ & $1502$ & $5002$ \\ \hline
+    \end{tabular}
+\end{center}
+
+    {\heiti （1）连接建立（3 分）}
+
+    A 的 SYN 占用序号 $1000$，B 用 $\mathrm{ack}=1001$ 确认。B 的 SYN 占用序号 $5000$，A 用 $\mathrm{ack}=5001$ 确认。第三次握手是纯 ACK，不消耗序号，$D_1$ 仍从 $1001$ 开始。第 $1\sim3$ 行各 1 分。
+
+    {\heiti （2）数据传输与累计确认（4 分）}
+
+    $D_1$ 覆盖 $1001\sim1300$，$D_2$ 从 $1001+300=1301$ 开始，覆盖 $1301\sim1500$。B 没有发送应用数据，A 的两个数据段均填 $\mathrm{ack}=5001$。第 4、5 行各 1 分。
+
+    $D_2$ 先到时，B 仍缺少从 $1001$ 开始的数据，故回复 $\mathrm{ack}=1001$。$D_1$ 到达后，缓存中的两段数据已经连续，B 一次确认全部 $500\,\mathrm{B}$，回复 $\mathrm{ack}=1001+300+200=1501$。第 6、7 行各 1 分。
+
+    {\heiti （3）连接释放（3 分）}
+
+    A 的 FIN 占用序号 $1501$，B 回复 $\mathrm{ack}=1502$（第 8、9 行共 1 分）。B 的纯 ACK 不消耗序号，因此随后发出的 FIN 仍用 $\mathrm{seq}=5001$（第 10 行 1 分）。A 的最后一个确认段填 $\mathrm{seq}=1502$，$\mathrm{ack}=5002$（第 11 行 1 分）。
+\end{enumerate}
+
+\endgroup
+\end{document}
